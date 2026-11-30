@@ -15,13 +15,13 @@
 <body>
   <!--<div class="body-scroll" style="top: 150px;">-->
   <h1><span data-field="title" data-format="default">font_texture_page_size</span></h1>
-  <p>This <b>built-in variable</b> can be used to either get or set the texture page size when using the function <a href="font_add.htm"><span class="inline">font_add()</span></a>.</p>
+  <p>This <b>built-in variable</b> can be used to either get or set the size of the glyph cache used by fonts added with the function <a href="font_add.htm"><span class="inline">font_add()</span></a>.</p>
   <p>On adding a font using that function, <span data-keyref="GameMaker Name">GameMaker</span> will create a texture page cache of the required glyphs. The size defined by this variable is treated as a <b>memory budget</b> (width &times; height &times; 4 bytes) for the cache rather than the size of a single texture, so the cache can be spread over several smaller texture pages that are created as they are needed. The process is as follows:</p>
   <ul class="colour">
     <li>Each character you use is cached from the font into a texture page</li>
     <li>When a texture page is full (because you use big characters or a lot of different characters) <span data-keyref="GameMaker Name">GameMaker</span> will add another page, until the pages together use the amount of memory given by this variable</li>
     <li>Once the budget is used up, <span data-keyref="GameMaker Name">GameMaker</span> will remove characters from the cache and replace them with new ones you need</li>
-    <li><span data-keyref="GameMaker Name">GameMaker</span> tries not to make the texture too big because not all devices can cope with large textures, and it tries not to make the texture too small because removing and re-adding characters to the texture takes CPU time and causes your game to run slowly</li>
+    <li><span data-keyref="GameMaker Name">GameMaker</span> tries not to make the texture pages too big because not all devices can cope with large textures, and it tries not to make them too small because removing and re-adding characters to the cache takes CPU time and causes your game to run slowly</li>
   </ul>
   <p>If you think you require a larger or a smaller cache than the default 1024&times;1024px budget that <span data-keyref="GameMaker Name">GameMaker</span> uses, you can set the value using this built-in variable. As a font can use more than one texture page, use the <span class="inline2">texture</span> value returned by <a href="font_cache_glyph.htm"><span class="inline">font_cache_glyph()</span></a> to get the page a particular glyph is on. If you are not using the <span class="inline">font_add()</span> function, then setting this will have no effect on your games performance as fonts added in the IDE are cached on the regular texture pages (which you can control from the <a href="../../../../The_Asset_Editors/Fonts.htm">Font Editor</a> and the <a href="../../../../Settings/Game_Options.htm">Game Options</a> for the target platform).</p>
   <p> </p>
@@ -29,7 +29,7 @@
   <p class="code"><span data-field="title" data-format="default">font_texture_page_size</span></p>
   <p> </p>
   <h4>Returns:</h4>
-  <p class="code"><span data-keyref="Type_Real"><a href="../../../GML_Overview/Data_Types.htm" target="_blank">Real</a></span> (maximum width/height in pixels)</p>
+  <p class="code"><span data-keyref="Type_Real"><a href="../../../GML_Overview/Data_Types.htm" target="_blank">Real</a></span> (the cache budget, as the side length in pixels of an equivalent square page)</p>
   <p> </p>
   <h4>Example:</h4>
   <p class="code">font_texture_page_size = 512;<br />
