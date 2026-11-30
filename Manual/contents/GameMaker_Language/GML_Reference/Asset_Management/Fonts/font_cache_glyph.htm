@@ -17,7 +17,8 @@
   <h1><span data-field="title" data-format="default">font_cache_glyph</span></h1>
   <p>This function lets you pre-cache a character glyph from a font.</p>
   <p>If you don&#39;t pre-cache a character using this function, it&#39;s automatically cached before it&#39;s drawn for the first time.</p>
-  <p>This function returns a struct with the x and y position of the glyph on the font&#39;s texture page, e.g. <span class="inline2">{ x : 208, y : 62 }</span>. To get a handle to the texture page that the cached glyph is on you can use <span class="inline3_func"><a data-xref="{title}" href="font_get_texture.htm">font_get_texture</a></span>.</p>
+  <p>This function returns a struct with the x and y position of the glyph on its texture page, as well as the texture page that the glyph is on, e.g. <span class="inline2">{ x : 208, y : 62, texture : &lt;pointer&gt; }</span>. The <span class="inline2">texture</span> value is the same kind of handle that <span class="inline3_func"><a data-xref="{title}" href="font_get_texture.htm">font_get_texture</a></span> returns, and can be used with the <span class="inline3_func">texture_*</span> functions.</p>
+  <p class="note"><b>NOTE</b> A font created with <span class="inline3_func"><a data-xref="{title}" href="font_add.htm">font_add</a></span> can cache its glyphs across several texture pages (see <span class="inline3_func"><a data-xref="{title}" href="font_texture_page_size.htm">font_texture_page_size</a></span>), so different glyphs can return different <span class="inline2">texture</span> values. If you need the page that a specific glyph is on, use the <span class="inline2">texture</span> value from the struct rather than <span class="inline3_func">font_get_texture</span>. A glyph can also move to another page if it is removed from the cache and cached again.</p>
   <p> </p>
   <h4>Syntax:</h4>
   <p class="code"><span data-field="title" data-format="default">font_cache_glyph</span>(font, glyph_index)</p>
@@ -51,7 +52,7 @@
   <p> </p>
   <h4>Example:</h4>
   <p class="code">var _glyph = <span data-field="title" data-format="default">font_cache_glyph</span>(fnt_gui, 65);</p>
-  <p>The above code caches the glyph with the index <span class="inline2">65</span> from a font asset, and stores the returned struct in a local variable.</p>
+  <p>The above code caches the glyph with the index <span class="inline2">65</span> from a font asset, and stores the returned struct in a local variable. You can then use <span class="inline2">_glyph.x</span>, <span class="inline2">_glyph.y</span> and <span class="inline2">_glyph.texture</span> to find where the glyph is.</p>
   <p> </p>
   <p> </p>
   <div class="footer">
